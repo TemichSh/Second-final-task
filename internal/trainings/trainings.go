@@ -29,9 +29,17 @@ func (t *Training) Parse(datastring string) (err error) {
 		return fmt.Errorf("ошибка преобразования количества шагов: %w", err)
 	}
 
+	if steps <= 0 {
+		return fmt.Errorf("количество шагов должно быть положительным")
+	}
+
 	dura, err := time.ParseDuration(data[2])
 	if err != nil {
 		return fmt.Errorf("ошибка преобразования длительности тренировки: %w", err)
+	}
+
+	if dura <= 0 {
+		return fmt.Errorf("продолжительность не должна быть отрицательной")
 	}
 
 	t.Steps = steps
@@ -61,5 +69,5 @@ func (t Training) ActionInfo() (string, error) {
 		return "", fmt.Errorf("ошибка расчета: %w", err)
 	}
 
-	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", t.TrainingType, t.Duration.Hours(), distance, speed, calories), nil
+	return fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", t.TrainingType, t.Duration.Hours(), distance, speed, calories), nil
 }

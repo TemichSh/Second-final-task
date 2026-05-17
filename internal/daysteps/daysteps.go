@@ -27,13 +27,21 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 		return fmt.Errorf("ошибка преобразования количества шагов: %w", err)
 	}
 
-	duration, err := time.ParseDuration(data[1])
+	if steps <= 0 {
+		return fmt.Errorf("количество шагов должно быть больше нуля")
+	}
+
+	dura, err := time.ParseDuration(data[1])
 	if err != nil {
 		return fmt.Errorf("ошибка преобразования времени: %w", err)
 	}
 
+	if dura <= 0 {
+		return fmt.Errorf("продолжительность не должна быть отрицательной")
+	}
+
 	ds.Steps = steps
-	ds.Duration = duration
+	ds.Duration = dura
 
 	return nil
 }
@@ -45,5 +53,5 @@ func (ds DaySteps) ActionInfo() (string, error) {
 		return "", fmt.Errorf("ошибка раасчета калорий: %w", err)
 	}
 
-	return fmt.Sprintf("Коичество шагов: %d.\nДистанция составила: %.2f км.\nВы сожгли %.2f ккал.", ds.Steps, dist, calories), nil
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", ds.Steps, dist, calories), nil
 }

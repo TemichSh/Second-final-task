@@ -11,17 +11,16 @@ func Info(dataset []string, dp DataParser) {
 	for _, data := range dataset {
 		err := dp.Parse(data)
 		if err != nil {
-			fmt.Println("Ошибка парсинга данных:", err)
+			fmt.Println(err)
 			continue
 		}
 
 		info, err := dp.ActionInfo()
 		if err != nil {
-			fmt.Println("Ошибка получения информации:", err)
+			fmt.Println(err)
 			continue
 		}
 
 		fmt.Println(info)
-		fmt.Println()
 	}
 }
